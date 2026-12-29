@@ -175,6 +175,7 @@ You don't have to trust the file. The full source code is on this page, [docs/BU
 
 ## Known problems
 
+- Version 1.3.1 was tested with Larp More Better. With VODKA the last full test was version 1.3.0; what 1.3.1 changes has no effect there.
 - Only tested on one PC, with the versions above. Every other version of the game, the launchers, ViceHook or VicePeds is untested.
 - Played with a DualShock 4 on USB, and tested with simulated controller, mouse and keyboard input. Xbox and DualSense controllers were
   never tested by hand.
