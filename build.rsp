@@ -1,0 +1,13 @@
+/nologo /MP /std:c++17 /O2 /MT /EHsc /W4 /utf-8 /Brepro /DNOMINMAX /DWIN32_LEAN_AND_MEAN /Isdk\inc
+src\air.cpp src\ammo.cpp src\animlab.cpp src\arms.cpp src\attack.cpp src\audio.cpp
+src\bind.cpp src\bolts.cpp src\camera.cpp src\clothlab.cpp src\collide.cpp src\fist.cpp
+src\fx.cpp src\gait.cpp src\gamemem.cpp src\gfx.cpp src\gore.cpp src\hidpad.cpp
+src\hook.cpp src\gamesound.cpp src\hwwatch.cpp src\knife.cpp src\lang.cpp src\main.cpp src\make.cpp src\menu.cpp
+src\movement.cpp src\moves.cpp src\nav.cpp src\pclock.cpp src\phase.cpp src\phasecars.cpp
+src\police.cpp src\hurt.cpp src\pose.cpp src\prof.cpp src\rec.cpp src\research.cpp src\speedster.cpp
+src\slide.cpp src\starter.cpp src\steer.cpp src\storm.cpp src\streaks.cpp src\swap.cpp src\test.cpp
+src\timewarp.cpp src\tone.cpp src\tracer.cpp src\util.cpp src\vibe.cpp src\wall.cpp
+src\wanted.cpp src\water.cpp src\wincap.cpp
+build\ctxhook.obj
+/Fobuild\ /LD /Febuild\SpeedForce.asi
+/link /NOLOGO /Brepro build\ViceHook.lib user32.lib kernel32.lib d3d11.lib dxgi.lib d2d1.lib dwrite.lib dcomp.lib windowscodecs.lib ole32.lib xaudio2.lib hid.lib setupapi.lib
