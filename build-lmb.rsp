@@ -1,0 +1,3 @@
+/nologo /std:c++17 /O2 /MT /EHsc /W4 /utf-8 /Brepro /DNOMINMAX /DWIN32_LEAN_AND_MEAN
+src\lmb\skinfix.cpp /Fobuild\ /LD /Febuild\SpeedForce-LMB.asi
+/link /NOLOGO /Brepro kernel32.lib

@@ -764,6 +764,23 @@ uint8_t* thunkFor(Entry* e) {  // mov rax, entry; jmp [rip] the common body
     std::memcpy(s + 16, &body, 8);
     return s;
 }
+// The place of a call (Ctx with bytes that end in "call [rbx + 50h]") where the launcher has put a function of its own first:
+// Larp More Better 0.9.1 turns "and rcx, -16; call [rbx + 50h]" into "nop; nop; call STUB", and its stub ends in "jmp [rbx + 50h]".
+// The detour then takes the place of that last jump: the launcher's function runs as it did, the job itself on our clock.
+// Gives where that jump is, 0 when the place looks different.
+uint32_t stubJump(const Ctx& c) {
+    uint8_t has[14];
+    if (c.len != 14 || !peek(g_base + c.rva, has, 14) || std::memcmp(has, c.bytes, 7) || has[7] != 0x90 || has[8] != 0x90 || has[9] != 0xE8) return 0;
+    int32_t rel;
+    std::memcpy(&rel, has + 10, 4);
+    const int64_t stub = static_cast<int64_t>(c.rva) + 14 + rel;
+    uint8_t code[0x200];
+    if (stub < 0x1000 || stub > 0x7FFFFFFF || !peek(g_base + stub, code, sizeof code)) return 0;
+    if (std::memcmp(code, c.bytes + 7, 4)) return 0;  // it does what stood there: and rcx, -16
+    for (size_t i = 4; i + 6 <= sizeof code; i++)
+        if (!std::memcmp(code + i, "\x9D\xFF\x63\x50\xCC\xCC", 6)) return static_cast<uint32_t>(stub + i + 1);  // popfq; jmp [rbx + 50h]; padding
+    return 0;
+}
 bool install() {
     if (!hook::ready()) return false;
     if (g_slot == TLS_OUT_OF_INDEXES) {
@@ -794,7 +811,11 @@ bool install() {
             e.kind = c.kind, e.arg = c.arg & 0x7F, e.own = (c.arg & 0x80) != 0, e.off = c.off, e.off2 = c.off2, e.dtXmm = c.dtXmm, e.dtArg = c.dtArg, e.dtOff = c.dtOff, e.index = i;
             uint8_t* th = thunkFor(&e);
             if (!th) return false;
-            g_defs[i] = hook::Def{c.rva, c.len, c.bytes, th, &e.orig, static_cast<uint8_t>(c.kind == kReset && c.arg == 1 ? 3 : 0)};
+            const bool call = c.kind == kReset && c.arg == 1;
+            if (const uint32_t at = call ? stubJump(c) : 0) {
+                log("clock: the launcher has its own function at game+%x, our place is behind it (game+%x)", c.rva, at);
+                g_defs[i] = hook::Def{at, 5, "\xFF\x63\x50\xCC\xCC", th, &e.orig, 0, 3};
+            } else g_defs[i] = hook::Def{c.rva, c.len, c.bytes, th, &e.orig, static_cast<uint8_t>(call ? 3 : 0)};
         }
     }
     g_ahead = 0, g_apart = false;

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.1 (2026-12-29)
+
+- **New: works with the launcher Larp More Better 0.9.1**, next to VODKA
+- Fixed for Larp More Better: slow motion slowed you down as well, because the launcher has a function of its own at one of the places the
+  mod uses
+- New file `SpeedForce-LMB.asi`: with it the Flash skin (and any other VicePeds character) loads under Larp More Better. Without it the game
+  stops there before its start screen. It does nothing under VODKA
+- The slide's four settings are in `SpeedForce.ini` now
+
 ## 1.3.0 (2026-12-28)
 
 - **New: God Mode.** A switch on the first page of the settings: nothing can hurt or kill you, with the speed mode and without it. Off

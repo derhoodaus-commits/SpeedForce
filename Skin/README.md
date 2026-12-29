@@ -15,7 +15,8 @@ your own game.
    ```
    python -m pip install pillow
    ```
-3. Open **VicePeds Importer.exe** and drop `the_flash_rigged.glb` into it.
+3. Open **VicePeds Importer.exe**. With **Larp More Better**, click the cog first and choose its folder (the one with `larp.exe` and
+   `mods`) as the *VODKA folder*. Then drop `the_flash_rigged.glb` into it.
 4. Wait until the bar on the right is full: the bones are matched by themselves.
 5. Click **Install...**, type the name **Flash** and click **Save as new character**. The name must be exactly `Flash`.
 6. Check that `Flash.character` is in `mods\Custom Characters`, then restart the game.

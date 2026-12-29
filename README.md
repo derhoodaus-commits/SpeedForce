@@ -1,11 +1,11 @@
 # SpeedForce
 
-**A speedster mod for GTA VI on PC, running with VODKA.** Change into Flash, run at up to 500 km/h, slow down the world, run up
+**A speedster mod for GTA VI on PC, running with Larp More Better or VODKA.** Change into Flash, run at up to 500 km/h, slow down the world, run up
 buildings and over water, walk through doors, and fight with lightning.
 
 ![Running at 200 km/h with lightning and a trail of light](docs/images/run.jpg)
 
-Version 1.3.0 · Free · Open source ([MIT](LICENSE)) · English, German, French, Spanish, Russian · Unofficial fan project
+Version 1.3.1 · Free · Open source ([MIT](LICENSE)) · English, German, French, Spanish, Russian · Unofficial fan project
 
 No installer, no internet access, no telemetry: you only copy files.
 
@@ -23,7 +23,7 @@ No installer, no internet access, no telemetry: you only copy files.
 | | Tested with | Link |
 | --- | --- | --- |
 | Your own copy of GTA VI for Xbox Series | version 1.0.2.1 | |
-| **VODKA** (runs the game on your PC) | 0.9.2 | see the note below |
+| **A launcher** that runs the game on your PC: **Larp More Better** or **VODKA** | Larp More Better 0.9.1, VODKA 0.9.2 | see the note below |
 | **ViceHook** (loads mods) | 0.29.2 | https://github.com/0x000NULL/vicehook/releases |
 | **VicePeds** (**required for the Flash skin**) | 1.0.4 | https://github.com/FrosttysBots/VicePeds/releases |
 | **Python** and its picture library Pillow (only for making the skin, see [Skin/README.md](Skin/README.md)) | 3.10 or newer | https://www.python.org/downloads/ |
@@ -35,35 +35,43 @@ not load, without **VicePeds** there is no Flash skin. Newer versions exist and 
 
 **The Flash model is included** (`Skin\the_flash_rigged.glb`). You turn it into a character once, with the VicePeds importer.
 
-**Only VODKA for now.** Other ways of running the game are not supported yet.
+**The launchers:**
 
-**Note on VODKA:** its website (vodka.build) was offline on 28 December 2026, and its GitHub page on 26 December. There is no official
-link to give you, and this page does not link to copies. If you don't have VODKA already, you can't use this mod right now.
+- **Larp More Better:** https://github.com/larp-more-better/larp-more-better. It uses your own copy of the game.
+- **VODKA:** its website (vodka.build) was offline on 28 December 2026, and its GitHub page on 26 December. There is no official
+  link to give you, and this page does not link to copies.
+
+Other ways of running the game are not tested.
 
 ## Installation
 
 1. **Close the game.**
-2. Install **ViceHook** the way [its page](https://github.com/0x000NULL/vicehook#install) says.
-3. Install **VicePeds** the way [its page](https://github.com/FrosttysBots/VicePeds#installation) says: the mod and the importer.
-4. Open VODKA's mods folder. Usually it is this one (paste it into File Explorer's address bar):
-   ```
-   %LOCALAPPDATA%\VODKA\mods
-   ```
-5. Unzip `SpeedForce-1.3.0.zip`. Copy **everything inside its `mods` folder** into VODKA's mods folder.
+2. Open your launcher's **mods folder**. Everything below goes in there:
+   - **Larp More Better:** the folder `mods` next to `larp.exe`. If it isn't there, make it.
+   - **VODKA:** usually this one (paste it into File Explorer's address bar), or `mods` next to `vodka.exe`:
+     ```
+     %LOCALAPPDATA%\VODKA\mods
+     ```
+3. Install **ViceHook** the way [its page](https://github.com/0x000NULL/vicehook#install) says, or by hand: copy `ViceHook.dll` from
+   the `bin` folder of its zip into the mods folder.
+4. Install **VicePeds** the way [its page](https://github.com/FrosttysBots/VicePeds#installation) says: the mod and the importer. Copy
+   everything inside the `mods` folder of its zip into your mods folder.
+5. Unzip `SpeedForce-1.3.1.zip`. Copy **everything inside its `mods` folder** into your mods folder.
 6. Add the Flash skin: make `Flash.character` from the model in the `Skin` folder, as [Skin/README.md](Skin/README.md) says. It takes
    a few minutes, once. The character must be named **Flash**.
-7. Start the game and load your story. "SpeedForce: 1.3.0 loaded" appears at the bottom left.
+7. Start the game and load your story. "SpeedForce: 1.3.1 loaded" appears at the bottom left.
 
 It should look like this:
 
 ```
-VODKA\mods\
+mods\
 ├── ViceHook.dll                 from ViceHook
 ├── VicePeds.asi  (and more)     from VicePeds
 ├── Custom Characters\
 │   └── Flash.character          your skin, made in step 6
 ├── SpeedForce.asi               this mod
 ├── SpeedForce.ini               its settings
+├── SpeedForce-LMB.asi           only for Larp More Better: lets the skin load there
 └── SpeedForce\
     ├── lang\                    en, de, fr, es, ru (.txt)
     └── sounds\                  41 sound files
@@ -167,7 +175,7 @@ You don't have to trust the file. The full source code is on this page, [docs/BU
 
 ## Known problems
 
-- Only tested on one PC, with the versions above. Every other version of the game, VODKA, ViceHook or VicePeds is untested.
+- Only tested on one PC, with the versions above. Every other version of the game, the launchers, ViceHook or VicePeds is untested.
 - Played with a DualShock 4 on USB, and tested with simulated controller, mouse and keyboard input. Xbox and DualSense controllers were
   never tested by hand.
 - The French, Spanish and Russian texts were not read by native speakers.
@@ -185,11 +193,11 @@ You don't have to trust the file. The full source code is on this page, [docs/BU
 
 ## Uninstall
 
-Close the game. Delete these from VODKA's mods folder:
+Close the game. Delete these from your mods folder:
 
-- `SpeedForce.asi`
+- `SpeedForce.asi` and `SpeedForce-LMB.asi`
 - `SpeedForce.ini`
-- `SpeedForce.log` and `SpeedForce.old.log`
+- `SpeedForce.log`, `SpeedForce.old.log` and `SpeedForce-LMB.log`
 - the folder `SpeedForce`
 
 Change back to your own character and save before you uninstall. ViceHook and VicePeds stay; their pages say how to remove them.
@@ -197,6 +205,11 @@ Change back to your own character and save before you uninstall. ViceHook and Vi
 ## Problems?
 
 - **Nothing loads:** is `ViceHook.dll` in the mods folder? Without it no mod is started.
+- **Larp More Better stops while loading, before the start screen:** is `SpeedForce-LMB.asi` in the mods folder? Without it the
+  launcher reads the files of a custom character wrongly. This is about any VicePeds character, not only Flash. Also check that the
+  drive with your Windows user folder has some GB left: the launcher keeps its shaders there and stops when the drive is full.
+- **Larp More Better's log says "SpeedForce did not load (Windows error 126)":** that is normal. The launcher tries it before ViceHook is
+  there; ViceHook loads it a moment later.
 - **You run, but stay Jason or Lucia:** `Flash.character` is missing in `Custom Characters`, has another name than *Flash*, or the game was
   not restarted after you made it. Or *Change into Flash* is switched off in the settings.
 

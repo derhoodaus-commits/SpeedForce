@@ -13,6 +13,8 @@ struct Def {
     void** original;      // the trampoline (may be null when the detour replaces the function altogether)
     uint8_t call = 0;     // not 0: no function's start but the place of a call in the game: the bytes end in "call [reg + n]" of
                           // this many bytes, the detour stands in for the called function (original: what is called)
+    uint8_t tail = 0;     // not 0: a function's last jump, "jmp [reg + n]" of this many bytes, with padding behind it: the detour
+                          // stands in for what it leads to (original: that jump)
     bool on = false;
 };
 bool ready();                       // the game's build is the known one and there is a page near its code

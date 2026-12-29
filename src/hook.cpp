@@ -157,8 +157,9 @@ bool install(Def* d, int n) {
             continue;
         }
         far14(s, reinterpret_cast<A>(d[i].detour));
-        std::memcpy(s + 14, d[i].bytes, d[i].len);
-        far14(s + 14 + d[i].len, g_base + d[i].rva + d[i].len);
+        if (d[i].tail) std::memcpy(s + 14, d[i].bytes, d[i].tail);  // nothing comes after it
+        else std::memcpy(s + 14, d[i].bytes, d[i].len);
+        if (!d[i].tail) far14(s + 14 + d[i].len, g_base + d[i].rva + d[i].len);
         if (d[i].original) *d[i].original = s + 14;
         const int32_t rel = static_cast<int32_t>(reinterpret_cast<A>(s) - (g_base + d[i].rva + 5));
         std::memset(j.jump[i], 0xCC, 16);
