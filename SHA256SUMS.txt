@@ -1,8 +1,8 @@
-743fcf734abfb196524071609f4d3bf6c0328f265ad1b02b39cf5f7e6e560609  SpeedForce-1.3.0.zip
+2bd175e324c0e1f7cb1e153e4ae3f2133b41440384b005e4e14d1746f194800c  SpeedForce-1.3.0.zip
 
 # inside the zip
 81b30643dd752078bbd9c425e79fbbe68dcf8f8f015b916ecb33b6f82e54d1f4  mods/SpeedForce.asi
-602e8c5d6bff4ff76ea01cd2123372c914ce50150501e783b0f4e390658b0b49  mods/SpeedForce.ini
+1737701168eb7094ece17c7bb2f2e7fb10ee6b8f7f6b95e9580ab7fd5247ac92  mods/SpeedForce.ini
 689360e92629baecb09a045584773a55c4f30d39dc2949dd4a65e7aa2b9ea9dd  mods/SpeedForce/lang/de.txt
 0664834c3f24f264f16fb190efdb2c87ecde5adafe317e55acaeb08f0c610751  mods/SpeedForce/lang/en.txt
 35ccfb2d4bf99022a03588577e7808e08d30165fe7cdd809d8eaa2d160590725  mods/SpeedForce/lang/es.txt

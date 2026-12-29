@@ -40,6 +40,8 @@ write(os.path.join(root, "src", "menu_items.inc"), "\n".join(o), enc="ascii")
 # ---- the INI (ASCII: Windows reads it in the system's code page)
 ascii_ = lambda t: t.replace("\u00b0", "deg").replace("\u00b2", "2").replace("\u201c", '"').replace("\u201d", '"').replace(" \u2026", "").replace("\u2026", "...")
 version = re.search(r'kVersion = "([^"]+)"', open(os.path.join(root, "src", "common.h"), encoding="utf-8").read()).group(1)
+lost = sorted({s["sec"] for s in S} - set(SECTIONS))
+if lost: sys.exit("sections missing in SECTIONS (they would not be in the INI): " + ", ".join(lost))
 o = ["; SpeedForce %s - settings. The settings menu in the game (key O, or hold L3+R3) writes this file too;" % version,
      "; after changes by hand press Ctrl+Page Up in the game. A value that can't be read counts as the default.", ""]
 for sec, about in SECTIONS.items():

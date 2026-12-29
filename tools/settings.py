@@ -386,6 +386,6 @@ SECTIONS = {  # the INI's order, and a line about each
     "; Controller: A B X Y LB RB LT RT L3 R3 DpadUp DpadDown DpadLeft DpadRight (Cross, Circle, Square, Triangle, L1, R1, L2, R2 work as well)\n"
     "; Keyboard: A-Z 0-9 Shift Ctrl Alt LShift RShift LCtrl RCtrl Space Tab Enter CapsLock Up Down Left Right PageUp PageDown Home End Delete Numpad0-9; mouse: LMB RMB MMB Mouse4 Mouse5\n"
     "; The easy way: the settings menu (O, or hold L3+R3) asks for the new button and says when it is taken twice.",
-    "boost": "", "levels": "", "everyday": "", "transform": "", "speed": "", "jump": "", "effects": "", "hud": "", "sound": "", "speedster": "the slow motion", "phase": "vibrating", "attack": "", "fist": "the Lightning Fist",
+    "boost": "", "levels": "", "everyday": "", "transform": "", "speed": "", "slide": "", "jump": "", "effects": "", "hud": "", "sound": "", "speedster": "the slow motion", "phase": "vibrating", "attack": "", "fist": "the Lightning Fist",
     "player": "", "police": "", "wall": "running up buildings", "water": "", "nav": "", "gait": "his way of running", "steering": "", "ground": "", "obstacles": "", "animation": "", "camera": "", "smooth": "", "menu": "", "keys": "",
     "timewarp": "", "physics": "", "log": "", "debug": "", "research": "", "test": ""}
