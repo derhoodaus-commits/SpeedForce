@@ -100,7 +100,7 @@ def language(lang, head, texts):
         o.append("%s = %s" % (k, texts.get(k, e)))
     write(os.path.join(root, "lang", lang + ".txt"), "\n".join(o) + "\n", nl="\r\n", enc="utf-8-sig")
 language("en", ("English", "0"), want)
-for lang in ("de", "fr", "es", "ru"):
+for lang in ("de", "fr", "es", "ru", "zh-CN"):
     raw = {}
     for line in open(os.path.join(here, "texts_%s.txt" % lang), encoding="utf-8"):
         if " = " not in line or line.startswith("#"): continue

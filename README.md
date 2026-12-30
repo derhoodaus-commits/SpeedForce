@@ -5,7 +5,7 @@ buildings and over water, walk through doors, and fight with lightning.
 
 ![Running at 200 km/h with lightning and a trail of light](docs/images/run.jpg)
 
-Version 1.3.1 · Free · Open source ([MIT](LICENSE)) · English, German, French, Spanish, Russian · Unofficial fan project
+Version 1.3.1 · Free · Open source ([MIT](LICENSE)) · English, German, French, Spanish, Russian, Chinese (Simplified) · Unofficial fan project
 
 No installer, no internet access, no telemetry: you only copy files.
 
@@ -73,7 +73,7 @@ mods\
 ├── SpeedForce.ini               its settings
 ├── SpeedForce-LMB.asi           only for Larp More Better: lets the skin load there
 └── SpeedForce\
-    ├── lang\                    en, de, fr, es, ru (.txt)
+    ├── lang\                    en, de, fr, es, ru, zh-CN (.txt)
     └── sounds\                  41 sound files
 ```
 
@@ -138,7 +138,7 @@ In the menu: D-pad or arrow keys move and change values, A / Enter chooses, B / 
 - **God Mode:** a switch on the first page of the settings. Nothing can hurt or kill you, with the speed mode and without it.
   Off by default.
 - **Route:** your waypoint's route is drawn on the minimap while you run.
-- **Languages:** English, German, French, Spanish and Russian. Pick one at the top of the settings; the mod
+- **Languages:** English, German, French, Spanish, Russian and Chinese (Simplified). Pick one at the top of the settings; the mod
   starts in English. The texts are plain files in `SpeedForce\lang`, so a better translation is easy to make.
 
 ## Settings
